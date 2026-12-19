@@ -1,0 +1,437 @@
+/* PURPLE ENERGY NAVIGATOR */
+.energy-navigator {
+  --energy-purple: #a855f7;
+  position: fixed;
+  z-index: 70;
+  top: 50%;
+  right: 18px;
+  width: 34px;
+  height: min(62vh, 520px);
+  min-height: 260px;
+  transform: translate(12px, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+/* Keep a narrow hover target available even while the navigator is tucked away. */
+.energy-navigator:hover:not(.is-hiding),
+.energy-navigator:focus-within:not(.is-hiding) {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.energy-navigator.is-visible {
+  visibility: visible;
+  pointer-events: auto;
+  animation: energyNavigatorIn 550ms ease both;
+}
+
+.energy-navigator.is-hiding {
+  pointer-events: none;
+  animation: energyNavigatorOut 650ms ease both;
+}
+
+@keyframes energyNavigatorIn {
+  from { opacity: 0; transform: translate(12px, -50%); }
+  to   { opacity: 1; transform: translate(0, -50%); }
+}
+
+@keyframes energyNavigatorOut {
+  from { opacity: 1; transform: translate(0, -50%); }
+  to   { opacity: 0; transform: translate(12px, -50%); }
+}
+
+.energy-rail {
+  position: absolute;
+  top: 7px;
+  bottom: 25px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.19);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.08);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.energy-rail::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  cursor: grab;
+}
+
+.energy-rail:active {
+  cursor: grabbing;
+}
+
+.energy-rail:active::before {
+  cursor: grabbing;
+}
+
+.energy-rail:focus-visible {
+  outline: 2px solid rgba(192, 132, 252, 0.8);
+  outline-offset: 8px;
+}
+
+.energy-rail-fill {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  pointer-events: none;
+  height: var(--energy-progress);
+  max-height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #c084fc, #9333ea);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.8), 0 0 18px rgba(168, 85, 247, 0.4);
+}
+
+.energy-particle {
+  position: absolute;
+  left: 50%;
+  top: var(--energy-progress);
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #f3e8ff;
+  border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 8px 3px rgba(168, 85, 247, 0.75), 0 0 20px rgba(168, 85, 247, 0.5);
+  transition: top 90ms linear;
+}
+
+.energy-markers {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.energy-marker {
+  position: relative;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.energy-marker-dot {
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(216, 180, 254, 0.7);
+  border-radius: 50%;
+  background: #171020;
+  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.energy-marker:hover .energy-marker-dot,
+.energy-marker.is-active .energy-marker-dot {
+  transform: scale(1.55);
+  border-color: #f3e8ff;
+  background: #c084fc;
+  box-shadow: 0 0 8px 3px rgba(168, 85, 247, 0.65);
+}
+
+.energy-marker-label {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid rgba(168, 85, 247, 0.24);
+  border-radius: 7px;
+  background: rgba(12, 9, 18, 0.92);
+  color: #e9d5ff;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(5px, -50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.energy-marker-number {
+  color: #a855f7;
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-marker:hover .energy-marker-label,
+.energy-marker:focus-visible .energy-marker-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.energy-marker:focus-visible,
+.energy-mobile-dot:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 4px;
+}
+
+/* Current section details: fade out before the navigator itself. */
+.energy-current-location {
+  position: fixed;
+  z-index: 71;
+  right: 60px;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 220px;
+  padding: 10px 13px;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  border-radius: 8px;
+  background: rgba(12, 9, 18, 0.92);
+  color: #e9d5ff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  transform: translate(6px, -50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.energy-current-location.is-visible {
+  visibility: visible;
+  animation: energyDetailsIn 400ms ease both;
+}
+
+.energy-current-location.is-hiding {
+  visibility: visible;
+  animation: energyDetailsOut 420ms ease both;
+}
+
+@keyframes energyDetailsIn {
+  from { opacity: 0; transform: translate(6px, -50%); }
+  to   { opacity: 1; transform: translate(0, -50%); }
+}
+
+@keyframes energyDetailsOut {
+  from { opacity: 1; transform: translate(0, -50%); }
+  to   { opacity: 0; transform: translate(6px, -50%); }
+}
+
+.energy-current-number,
+.energy-current-progress {
+  color: #c084fc;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-current-name {
+  overflow: hidden;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+.energy-current-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(192, 132, 252, 0.35);
+}
+
+.energy-percentage {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c084fc;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+.energy-mobile-navigator,
+.energy-mobile-current {
+  display: none;
+}
+
+/* Light theme */
+.theme-light .energy-rail {
+  background: rgba(126, 67, 180, 0.2);
+}
+
+.theme-light .energy-rail-fill {
+  background: linear-gradient(to bottom, #b779e8, #8242bd);
+}
+
+.theme-light .energy-marker-dot {
+  background: #f2edfb;
+  border-color: rgba(126, 67, 180, 0.7);
+}
+
+.theme-light .energy-marker-label {
+  background: rgba(248, 244, 255, 0.96);
+  color: #40334f;
+  border-color: rgba(126, 67, 180, 0.25);
+}
+
+@media (max-width: 767px) {
+  .energy-navigator,
+  .energy-current-location {
+    display: none;
+  }
+
+  .energy-mobile-navigator {
+    position: fixed;
+    z-index: 70;
+    left: 50%;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    max-width: calc(100vw - 32px);
+    padding: 10px 13px;
+    border: 1px solid rgba(168, 85, 247, 0.28);
+    border-radius: 999px;
+    background: rgba(12, 9, 18, 0.86);
+    backdrop-filter: blur(14px);
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25), 0 0 18px rgba(168, 85, 247, 0.1);
+  }
+
+  .energy-mobile-navigator.is-visible {
+    visibility: visible;
+    pointer-events: auto;
+    animation: energyMobileIn 550ms ease both;
+  }
+
+  .energy-mobile-navigator.is-hiding {
+    pointer-events: none;
+    animation: energyMobileOut 650ms ease both;
+  }
+
+  @keyframes energyMobileIn {
+    from { opacity: 0; transform: translate(-50%, 8px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  @keyframes energyMobileOut {
+    from { opacity: 1; transform: translate(-50%, 0); }
+    to   { opacity: 0; transform: translate(-50%, 8px); }
+  }
+
+  .energy-mobile-current {
+    position: fixed;
+    z-index: 71;
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 54px);
+    left: 50%;
+    display: block;
+    max-width: min(70vw, 260px);
+    overflow: hidden;
+    padding: 7px 11px;
+    border: 1px solid rgba(168, 85, 247, 0.28);
+    border-radius: 7px;
+    background: rgba(12, 9, 18, 0.9);
+    color: #e9d5ff;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, 6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .energy-mobile-current.is-visible {
+    visibility: visible;
+    animation: energyMobileDetailsIn 400ms ease both;
+  }
+
+  .energy-mobile-current.is-hiding {
+    visibility: visible;
+    animation: energyMobileDetailsOut 420ms ease both;
+  }
+
+  @keyframes energyMobileDetailsIn {
+    from { opacity: 0; transform: translate(-50%, 6px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  @keyframes energyMobileDetailsOut {
+    from { opacity: 1; transform: translate(-50%, 0); }
+    to   { opacity: 0; transform: translate(-50%, 6px); }
+  }
+
+  .energy-mobile-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(216, 180, 254, 0.38);
+    cursor: pointer;
+    transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease;
+  }
+
+  .energy-mobile-dot.is-active {
+    width: 19px;
+    border-radius: 999px;
+    background: #c084fc;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.75);
+  }
+
+  .theme-light .energy-mobile-navigator {
+    background: rgba(248, 244, 255, 0.92);
+    border-color: rgba(126, 67, 180, 0.25);
+  }
+
+  .theme-light .energy-mobile-current {
+    background: rgba(248, 244, 255, 0.96);
+    color: #40334f;
+    border-color: rgba(126, 67, 180, 0.25);
+  }
+
+  .theme-light .energy-mobile-dot {
+    background: rgba(126, 67, 180, 0.3);
+  }
+
+  .theme-light .energy-mobile-dot.is-active {
+    background: #985fc5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-navigator,
+  .energy-mobile-navigator,
+  .energy-current-location,
+  .energy-mobile-current {
+    animation: none !important;
+  }
+}
