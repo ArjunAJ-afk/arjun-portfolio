@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://arjun-portfolio-rho-ashen.vercel.app/sitemap.xml
