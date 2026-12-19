@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollNavigator from "../components/ScrollNavigator";
@@ -231,6 +232,69 @@ function ArrowDown({ label = "REQUEST / RESPONSE" }) {
 }
 
 function HealthConnect() {
+
+
+  useEffect(() => {
+    const title =
+      "HealthConnect | Healthcare Information & Appointment Portal | Arjun R";
+
+    const description =
+      "Explore HealthConnect, an academic full-stack healthcare web application by Arjun R, built with React, Flask, SQLAlchemy and SQLite. Discover its features, architecture and project report.";
+
+    const url =
+      "https://arjun-portfolio-rho-ashen.vercel.app/projects/healthconnect";
+
+    const previous = {
+      title: document.title,
+      description: document.querySelector('meta[name="description"]')?.content,
+      canonical: document.querySelector('link[rel="canonical"]')?.href,
+      ogTitle: document.querySelector('meta[property="og:title"]')?.content,
+      ogDescription: document.querySelector('meta[property="og:description"]')?.content,
+      ogUrl: document.querySelector('meta[property="og:url"]')?.content,
+    };
+
+    document.title = title;
+
+    document.querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+
+    document.querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", url);
+
+    document.querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", title);
+
+    document.querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", description);
+
+    document.querySelector('meta[property="og:url"]')
+      ?.setAttribute("content", url);
+
+    return () => {
+      document.title = previous.title;
+
+      if (previous.description !== undefined)
+        document.querySelector('meta[name="description"]')
+          ?.setAttribute("content", previous.description);
+
+      if (previous.canonical !== undefined)
+        document.querySelector('link[rel="canonical"]')
+          ?.setAttribute("href", previous.canonical);
+
+      if (previous.ogTitle !== undefined)
+        document.querySelector('meta[property="og:title"]')
+          ?.setAttribute("content", previous.ogTitle);
+
+      if (previous.ogDescription !== undefined)
+        document.querySelector('meta[property="og:description"]')
+          ?.setAttribute("content", previous.ogDescription);
+
+      if (previous.ogUrl !== undefined)
+        document.querySelector('meta[property="og:url"]')
+          ?.setAttribute("content", previous.ogUrl);
+    };
+  }, []);
+
   return (
     <>
       {/* Same fixed floating logo and exact dimensions as the homepage. */}
